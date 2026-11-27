@@ -1,0 +1,10 @@
+# Files Vercel does not need (keeps the upload and the API function small).
+/requirements.txt
+dataset
+figures
+notebooks
+architecture.png
+node_modules
+dist
+__pycache__
+.env

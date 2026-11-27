@@ -37,6 +37,9 @@ DropGuard/
 │   ├── app.py                      Flask API (/health, /model-info, /predict)
 │   ├── feature_engineering.py      the one feature function shared by notebook and API
 │   └── requirements.txt            backend-only dependencies (for deployment)
+├── api/
+│   ├── index.py                    Vercel entry point (loads backend/app.py)
+│   └── requirements.txt            packages Vercel installs for the API
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx                 page switching, API status
@@ -48,6 +51,7 @@ DropGuard/
 │   └── package.json
 ├── figures/                        every chart from the notebook (for the report)
 ├── architecture.png
+├── vercel.json                     Vercel build and routing settings
 ├── requirements.txt                everything for notebook + backend
 └── README.md
 ```
@@ -129,25 +133,28 @@ Invalid input returns status `400` with a list of messages, for example:
 
 ## Deployment
 
-Not deployed yet. The project is ready for these steps:
-
-**Backend on Render (free web service)**
-1. Push this folder to a GitHub repository.
-2. On render.com: New → Web Service → choose the repository.
-3. Build command: `pip install -r backend/requirements.txt`
-4. Start command: `gunicorn --chdir backend app:app`
-5. Open `https://<your-service>.onrender.com/health` to check it.
-
-**Frontend on Vercel**
-1. On vercel.com: Add New → Project → choose the same repository.
-2. Root directory: `frontend` (framework: Vite).
-3. Add an environment variable `VITE_API_URL` = the Render backend address.
-4. Deploy, open the site, and make a prediction.
+The whole project is deployed on **Vercel** as one project: the React site and the Flask API
+share the same address, and the API lives under `/api`.
 
 | | URL |
 |---|---|
-| Frontend | *to be added after deployment* |
-| Backend | *to be added after deployment* |
+| Frontend | https://dropguard-six.vercel.app |
+| Backend | https://dropguard-six.vercel.app/api (try `/api/health`) |
+
+How it works:
+
+- `vercel.json` tells Vercel to build the React app in `frontend/` and to send every `/api/...`
+  request to the Python function.
+- `api/index.py` is the function. It loads the same Flask app from `backend/app.py`, so the
+  deployed API and the local API are the same code.
+- `api/requirements.txt` lists the packages Vercel installs for the function.
+- `.vercelignore` leaves out files the website does not need (dataset, figures, notebook).
+- No environment variable is needed: the deployed site calls `/api` on its own address.
+
+To deploy again after a change, run this in the `DropGuard` folder:
+```
+npx vercel deploy --prod
+```
 
 ## Reproducibility
 

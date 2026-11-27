@@ -1,6 +1,11 @@
 // All communication with the Flask backend happens in this one file.
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+// Where the backend lives:
+//   1. VITE_API_URL, if it is set (a backend hosted somewhere else)
+//   2. on your own computer: the local Flask server
+//   3. on Vercel: the same website, under /api
+const API_URL =
+  import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:5000" : "/api");
 
 // Small helper: call the API and always return JSON, or throw a readable error.
 async function callApi(path, options) {
