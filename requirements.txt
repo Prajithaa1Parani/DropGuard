@@ -1,0 +1,11 @@
+# Everything needed to run the notebook AND the backend.
+# Install with:  pip install -r requirements.txt
+numpy==2.2.2
+pandas==2.2.3
+scikit-learn==1.6.1
+joblib==1.4.2
+matplotlib==3.10.0
+seaborn==0.13.2
+jupyter
+flask==3.1.0
+flask-cors==6.0.5
